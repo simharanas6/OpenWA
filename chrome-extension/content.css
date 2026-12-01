@@ -1,0 +1,296 @@
+#openwa-ext-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 999990;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #25d366;
+  color: #052e16;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+#openwa-ext-fab:hover {
+  background: #1da851;
+  transform: translateY(-1px);
+}
+
+#openwa-ext-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 410px;
+  max-width: 96vw;
+  z-index: 999995;
+  background: #ffffff;
+  color: #0f172a;
+  border-left: 1px solid #e2e8f0;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transform: translateX(100%);
+  transition: transform 0.2s ease;
+}
+
+#openwa-ext-drawer.open {
+  transform: translateX(0);
+}
+
+@media (prefers-color-scheme: dark) {
+  #openwa-ext-drawer {
+    background: #111b21;
+    color: #e9edef;
+    border-left-color: #2a3942;
+  }
+}
+
+.openwa-ext-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  background: #008069;
+  color: #ffffff;
+}
+
+.openwa-ext-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.openwa-ext-title strong {
+  font-size: 14px;
+}
+
+.openwa-ext-title span {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.openwa-ext-close {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.openwa-ext-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.openwa-ext-section {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.openwa-ext-section h3 {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.openwa-ext-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.openwa-ext-input,
+.openwa-ext-textarea,
+.openwa-ext-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.openwa-ext-textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.openwa-ext-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.openwa-ext-cta-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.openwa-ext-cta-item .openwa-ext-cta-url {
+  grid-column: 1 / -1;
+}
+
+.openwa-ext-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.openwa-ext-btn-primary {
+  background: #25d366;
+  color: #052e16;
+}
+
+.openwa-ext-btn-secondary {
+  background: rgba(148, 163, 184, 0.16);
+  color: inherit;
+}
+
+.openwa-ext-btn-danger {
+  background: rgba(239, 68, 68, 0.16);
+  color: #ef4444;
+}
+
+.openwa-ext-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.openwa-ext-preview {
+  background: #d9fdd3;
+  color: #111b21;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.openwa-ext-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.openwa-ext-log {
+  max-height: 120px;
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.45;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  padding-top: 6px;
+}
+
+.openwa-ext-muted {
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.openwa-ext-media-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+}
+
+.openwa-ext-media-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.openwa-ext-media-thumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.openwa-ext-media-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 11.5px;
+}
+
+.openwa-ext-media-meta strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.openwa-ext-account-pill {
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.openwa-ext-account-pill.business {
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.openwa-ext-account-pill.personal {
+  background: rgba(37, 211, 102, 0.16);
+  color: #15803d;
+  border: 1px solid rgba(37, 211, 102, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  .openwa-ext-account-pill.business {
+    color: #fbbf24;
+  }
+  .openwa-ext-account-pill.personal {
+    color: #4ade80;
+  }
+}

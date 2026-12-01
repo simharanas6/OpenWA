@@ -24,6 +24,7 @@ import {
   PanelRightOpen,
   Languages,
   UserCheck,
+  Download,
 } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 import { useRole, type UserRole } from '../hooks/useRole';
@@ -37,21 +38,37 @@ interface LayoutProps {
   userRole: UserRole | null;
 }
 
+interface NavItem {
+  to: string;
+  icon: typeof LayoutDashboard;
+  key: string;
+  label?: string;
+  adminOnly: boolean;
+  unscopedOnly?: boolean;
+}
+
 // unscopedOnly: every route behind the page refuses a key restricted to selected sessions, whatever its role.
-const allNavItems = [
-  { to: '/', icon: LayoutDashboard, key: 'dashboard' as const, adminOnly: false },
-  { to: '/sessions', icon: Smartphone, key: 'sessions' as const, adminOnly: false },
-  { to: '/chats', icon: MessageSquare, key: 'chats' as const, adminOnly: false },
-  { to: '/number-checker', icon: UserCheck, key: 'numberChecker' as const, adminOnly: false },
-  { to: '/webhooks', icon: Webhook, key: 'webhooks' as const, adminOnly: false },
-  { to: '/templates', icon: ClipboardList, key: 'templates' as const, adminOnly: false },
-  { to: '/api-keys', icon: Key, key: 'apiKeys' as const, adminOnly: true, unscopedOnly: true },
-  { to: '/message-tester', icon: Send, key: 'messageTester' as const, adminOnly: false },
+const allNavItems: NavItem[] = [
+  { to: '/', icon: LayoutDashboard, key: 'dashboard', adminOnly: false },
+  { to: '/sessions', icon: Smartphone, key: 'sessions', adminOnly: false },
+  { to: '/chats', icon: MessageSquare, key: 'chats', adminOnly: false },
+  { to: '/number-checker', icon: UserCheck, key: 'numberChecker', adminOnly: false },
+  { to: '/webhooks', icon: Webhook, key: 'webhooks', adminOnly: false },
+  { to: '/templates', icon: ClipboardList, key: 'templates', adminOnly: false },
+  { to: '/api-keys', icon: Key, key: 'apiKeys', adminOnly: true, unscopedOnly: true },
+  { to: '/message-tester', icon: Send, key: 'messageTester', adminOnly: false },
+  {
+    to: '/extension',
+    icon: Download,
+    key: 'extension',
+    label: 'Chrome Extension',
+    adminOnly: false,
+  },
   // Backend /infra/* is ADMIN-only; hide the nav item from non-admins (UX + defense-in-depth).
-  { to: '/infrastructure', icon: Server, key: 'infrastructure' as const, adminOnly: true, unscopedOnly: true },
-  { to: '/plugins', icon: Puzzle, key: 'plugins' as const, adminOnly: true, unscopedOnly: true },
+  { to: '/infrastructure', icon: Server, key: 'infrastructure', adminOnly: true, unscopedOnly: true },
+  { to: '/plugins', icon: Puzzle, key: 'plugins', adminOnly: true, unscopedOnly: true },
   // Backend /audit is ADMIN-only too.
-  { to: '/logs', icon: FileText, key: 'logs' as const, adminOnly: true },
+  { to: '/logs', icon: FileText, key: 'logs', adminOnly: true },
 ];
 
 const themeIcons = { light: Sun, dark: Moon, system: Monitor };
@@ -292,8 +309,8 @@ export function Layout({ onLogout, userRole }: LayoutProps) {
         </div>
 
         <nav className="sidebar-nav">
-          {navItems.map(({ to, icon: Icon, key }) => {
-            const label = t(`nav.${key}`);
+          {navItems.map(({ to, icon: Icon, key, label: staticLabel }) => {
+            const label = staticLabel ?? t(`nav.${key}`);
             return (
               <NavLink
                 key={to}

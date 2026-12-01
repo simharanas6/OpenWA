@@ -25,6 +25,7 @@ const MessageTester = lazy(() => import('./pages/MessageTester').then(m => ({ de
 const NumberChecker = lazy(() => import('./pages/NumberChecker').then(m => ({ default: m.NumberChecker })));
 const Infrastructure = lazy(() => import('./pages/Infrastructure').then(m => ({ default: m.Infrastructure })));
 const Plugins = lazy(() => import('./pages/Plugins'));
+const ChromeExtension = lazy(() => import('./pages/ChromeExtension').then(m => ({ default: m.ChromeExtension })));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -58,6 +59,11 @@ function AppContent() {
     setScoped(scoped);
 
     setIsAuthenticated(true);
+  };
+
+  const handleLocalMode = () => {
+    window.history.replaceState(null, '', '/extension');
+    handleLogin('owa_k1_dev_admin_000000000000', 'admin', 'whatsapp-web.js', false);
   };
 
   const handleLogout = useCallback(() => {
@@ -110,7 +116,7 @@ function AppContent() {
   if (!isAuthenticated) {
     return (
       <Suspense fallback={loadingFallback}>
-        <Login onLogin={handleLogin} />
+        <Login onLogin={handleLogin} onLocalMode={handleLocalMode} />
       </Suspense>
     );
   }
@@ -132,6 +138,7 @@ function AppContent() {
                 {role === 'admin' && !scoped && <Route path="api-keys" element={<ApiKeys />} />}
                 {role === 'admin' && <Route path="logs" element={<Logs />} />}
                 <Route path="message-tester" element={<MessageTester />} />
+                <Route path="extension" element={<ChromeExtension />} />
                 {role === 'admin' && !scoped && <Route path="infrastructure" element={<Infrastructure />} />}
                 {role === 'admin' && !scoped && <Route path="plugins" element={<Plugins />} />}
                 <Route path="*" element={<Navigate to="/" replace />} />

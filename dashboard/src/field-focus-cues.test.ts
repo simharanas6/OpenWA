@@ -43,6 +43,10 @@ const FOCUS_CUES: [string, string[]][] = [
   ],
   ['pages/ApiKeys.css', ['.api-keys-page .modal-body > textarea:focus']],
   [
+    'pages/ChromeExtension.css',
+    ['.ext-field input:focus', '.ext-field textarea:focus', '.ext-cta-row input:focus', '.ext-cta-row input.error:focus'],
+  ],
+  [
     'pages/Chats.css',
     [
       '.chats-page .session-switcher-btn:focus-visible',

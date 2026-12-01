@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Eye, EyeOff, Languages } from 'lucide-react';
+import { Eye, EyeOff, Languages, Download } from 'lucide-react';
 import { GithubIcon } from '../components/GithubIcon';
 import { CustomSelect } from '../components/CustomSelect';
 import { languageOptions, resolveSupportedLanguage, type SupportedLanguage } from '../i18n';
@@ -9,9 +9,10 @@ import './Login.css';
 
 interface LoginProps {
   onLogin: (apiKey: string, role?: string, engineType?: string, scoped?: boolean) => void;
+  onLocalMode?: () => void;
 }
 
-export function Login({ onLogin }: LoginProps) {
+export function Login({ onLogin, onLocalMode }: LoginProps) {
   const { t, i18n } = useTranslation();
   const [apiKey, setApiKey] = useState('');
   const [showKey, setShowKey] = useState(false);
@@ -134,6 +135,16 @@ export function Login({ onLogin }: LoginProps) {
             {isLoading ? t('login.connecting') : t('login.connect')}
           </button>
         </form>
+
+        {onLocalMode && (
+          <div className="login-local-divider">
+            <span>or use without an API key</span>
+            <button type="button" className="local-mode-btn" onClick={onLocalMode}>
+              <Download size={16} />
+              Open Chrome Extension Studio
+            </button>
+          </div>
+        )}
 
         <p className="login-help">
           {t('login.help')}{' '}
