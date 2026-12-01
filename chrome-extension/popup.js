@@ -25,7 +25,7 @@ async function init() {
       statusBadge.textContent = 'Logged In';
       statusBadge.className = 'status-pill ready';
       statusDesc.textContent =
-        'WhatsApp Web session detected. Open the floating OpenWA panel to compose 3–4 CTA link buttons and pace bulk sends.';
+        'WhatsApp Web session detected. Open the floating OpenWA panel for One-on-One broadcasts or Groups & Communities with single/multiple CTA links.';
     } else {
       statusBadge.textContent = 'Scan QR';
       statusBadge.className = 'status-pill checking';

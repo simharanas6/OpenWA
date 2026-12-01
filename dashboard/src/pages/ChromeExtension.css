@@ -483,8 +483,63 @@
   color: var(--primary-text);
 }
 
+.ext-scope-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 640px) {
+  .ext-scope-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ext-scope-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--control-border);
+  background: var(--bg-light);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.ext-scope-tab:hover {
+  border-color: var(--focus-ring);
+}
+
+.ext-scope-tab span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.85rem;
+}
+
+.ext-scope-tab small {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.ext-scope-tab.active {
+  background: var(--primary);
+  border-color: var(--primary-hover);
+  color: #052e16;
+}
+
+.ext-scope-tab.active small {
+  color: #052e16;
+}
+
 @media (forced-colors: active) {
   .ext-btn-primary {
     border: 1px solid ButtonText;
+  }
+
+  .ext-scope-tab.active {
+    border: 3px solid CanvasText;
   }
 }

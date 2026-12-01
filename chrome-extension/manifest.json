@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "OpenWA - WhatsApp Web Bulk & CTA Sender",
-  "version": "1.0.0",
-  "description": "Rule-compliant bulk message & 3-4 CTA link button composer for logged-in WhatsApp Web — no external API key required.",
+  "name": "OpenWA - WhatsApp Web 1-on-1, Personal CTA & Multi-Group Sender",
+  "version": "1.2.0",
+  "description": "4 WhatsApp Web sending tabs: 1-on-1 Chat, Personal Individual + CTA Buttons, Groups & Communities, and Multi-Group Batch CTA Sender — no API key needed.",
   "permissions": [
     "storage",
     "activeTab"
@@ -17,7 +17,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "OpenWA Bulk & CTA Sender",
+    "default_title": "OpenWA 4-Tab Bulk & CTA Sender",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
